@@ -1,3 +1,4 @@
+cat << 'EOF' > ~/ros2-autoware-carla-turn-signals/README.md
 # Integracja ROS 2 + Autoware + CARLA: Węzeł `CarlaTurnSignalBridge` oraz konfiguracja sensorów
 
 **Przedmiot:** Projektowanie systemów autonomicznych  
@@ -9,7 +10,7 @@
 
 ## Opis projektu
 
-Repozytorium zawiera autorskie rozszerzenia, pliki konfiguracyjne oraz zarejestrowane dane telemetryczne opracowane w ramach projektu integracji stosu **Autoware Universe** z symulatorem **CARLA 0.9.16** w środowisku kontenerowym **ROS 2 Jazzy** (na bazie repozytorium `PanHassan/Carla-Autoware-Bridge`, gałąź `autoware-1.9-carla-0.9.16`).
+Repozytorium zawiera kompletne środowisko uruchomieniowe **ROS 2 Jazzy + Autoware Universe + CARLA 0.9.16** (oparte na `PanHassan/Carla-Autoware-Bridge`, gałąź `autoware-1.9-carla-0.9.16`) wraz z autorskimi rozszerzeniami, plikami konfiguracyjnymi oraz zarejestrowanymi danymi telemetrycznymi.
 
 Zakres zrealizowanych prac:
 1. **Węzeł `CarlaTurnSignalBridge` (`src/carla_turn_signal_bridge.py`):** Węzeł ROS 2 (20 Hz) realizujący predykcyjną detekcję manewrów skrętu na podstawie planowanej trajektorii (`/planning/scenario_planning/trajectory`), komend sterujących (`/control/command/control_cmd`) oraz topologii mapy OpenDRIVE (`is_junction`). Synchronizuje miganie świateł pojazdu w CARLA (`LeftBlinker` / `RightBlinker`) z wizualizacją w RViz2 (`/rviz/turn_indicators_status`).
@@ -22,13 +23,18 @@ Zakres zrealizowanych prac:
 ## Struktura repozytorium
 
 ```text
+├── autoware/                              # Pliki konfiguracyjne stosu Autoware
+├── docker/                                # Definicje obrazów Docker (Autoware + CARLA)
+├── compose.yaml                           # Konfiguracja Docker Compose
+├── ws/                                    # Katalog współdzielony montowany w kontenerze
 ├── src/
 │   └── carla_turn_signal_bridge.py        # Implementacja węzła ROS 2 CarlaTurnSignalBridge
 ├── config/
 │   ├── sensor_mapping_light_weight.yaml   # Zmodyfikowany plik z FOV = 50.0 dla CAM_FRONT
 │   └── autoware.rviz                      # Konfiguracja RViz2 z przekierowanymi tematami
 ├── scripts/
-│   └── apply_custom_configs.sh            # Skrypt aplikujący zmiany w kontenerze Autoware
+│   ├── apply_custom_configs.sh            # Skrypt aplikujący zmiany w kontenerze Autoware
+│   └── ...                                # Skrypty uruchamiające kontenery i mapy
 ├── recordings/
 │   ├── przejazd_kierunkowskazy/           # Nagranie ros2 bag (metadata.yaml + .mcap)
 │   └── dane_kierunkowskazy.txt            # Wyeksportowane komunikaty /rviz/turn_indicators_status
@@ -37,16 +43,16 @@ Zakres zrealizowanych prac:
 ```
 
 ## Instrukcja uruchomienia (Quick Start)
-### 1. Pobranie środowiska bazowego i uruchomienie kontenerów
+### 1. Pobranie repozytorium i uruchomienie kontenerów
 ```Bash
-git clone -b autoware-1.9-carla-0.9.16 https://github.com/PanHassan/Carla-Autoware-Bridge.git
-cd Carla-Autoware-Bridge
+git clone https://github.com/M0SIEK/ros2-autoware-carla-turn-signals.git
+cd ros2-autoware-carla-turn-signals
 docker compose up -d
 ```
 
 ### 2. Aplikacja własnych plików konfiguracyjnych i uruchomienie symulacji
 
-Skopiuj pliki src/carla_turn_signal_bridge.py oraz scripts/apply_custom_configs.sh do katalogu współdzielonego ws/ i wejdź do kontenera:
+Wejdź do kontenera Autoware (pliki carla_turn_signal_bridge.py oraz apply_custom_configs.sh są już przygotowane w katalogu współdzielonym ws/):
 ```Bash
 ./scripts/aw_shell.sh
 ```
@@ -74,3 +80,4 @@ ros2 bag play recordings/przejazd_kierunkowskazy
 # Terminal 2 – podgląd stanu kierunkowskazów w czasie rzeczywistym
 ros2 topic echo /rviz/turn_indicators_status
 ```
+
