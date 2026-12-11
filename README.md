@@ -66,6 +66,7 @@ carla-aw
 
 W drugim terminalu wejdź do kontenera (./scripts/aw_shell.sh) i uruchom węzeł:
 ```Bash
+cd ros2-autoware-carla-turn-signals/src
 python3 carla_turn_signal_bridge.py
 ```
 
