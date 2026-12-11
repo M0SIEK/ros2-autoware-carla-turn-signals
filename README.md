@@ -22,7 +22,6 @@ Zakres zrealizowanych prac:
 ## Struktura repozytorium
 
 ```text
-├── autoware/                              # Pliki konfiguracyjne stosu Autoware
 ├── docker/                                # Definicje obrazów Docker (Autoware + CARLA)
 ├── compose.yaml                           # Konfiguracja Docker Compose
 ├── ws/                                    # Katalog współdzielony montowany w kontenerze
@@ -66,18 +65,8 @@ carla-aw
 
 W drugim terminalu wejdź do kontenera (./scripts/aw_shell.sh) i uruchom węzeł:
 ```Bash
-cd ros2-autoware-carla-turn-signals/src
+cd ~/ros2-autoware-carla-turn-signals
+./scripts/aw_shell.sh
 python3 carla_turn_signal_bridge.py
-```
-
-## Odtworzenie nagrania telemetrycznego (bez uruchamiania CARLA)
-
-W celu weryfikacji zarejestrowanych sygnałów kierunkowskazów w środowisku ROS 2:
-```Bash
-# Terminal 1 – odtworzenie nagrania
-ros2 bag play recordings/przejazd_kierunkowskazy
-
-# Terminal 2 – podgląd stanu kierunkowskazów w czasie rzeczywistym
-ros2 topic echo /rviz/turn_indicators_status
 ```
 
