@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/ros2-autoware-carla-turn-signals/README.md
 # Integracja ROS 2 + Autoware + CARLA: Węzeł `CarlaTurnSignalBridge` oraz konfiguracja sensorów
 
 **Przedmiot:** Projektowanie systemów autonomicznych  
